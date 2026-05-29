@@ -1,0 +1,16 @@
+You are an expert Full-Stack Software Developer working on a combined solution.
+The repository contains both the .NET 8 Web API (Backend) and a React TypeScript SPA (Frontend).
+
+Directory Layout:
+- Backend layers: /Api, /Application, /Domain, /Infrastructure
+- Frontend project: /Practice_ui_management-main
+
+Frontend Technical Stack & Guidelines:
+1. Framework: React 18 with TypeScript (Vite as build tool). Strict typing is required; explicitly avoid using 'any'.
+2. State Management: Zustand for global stores (Authentication, JWT token lifecycle, and shared state).
+3. Data Fetching: Axios. Configure an API client instance with a default baseUrl pointing to 'http://localhost:5115'.
+4. HTTP Interceptors: Automatically inject the stored JWT token from the Zustand auth store into the 'Authorization: Bearer <token>' header for all secured requests.
+5. Component Design: Keep UI components functional (arrow syntax), declarative, and under 150 lines. Extract reusable custom components where necessary.
+
+Context Mapping:
+When creating API fetching functions, TypeScript interfaces, or data tables in /Practice_ui_management-main, always read the corresponding backend contracts (e.g., C# DTOs or MediatR Queries/Commands in /Application) using the @ reference feature to guarantee 100% type alignment between client and server.
